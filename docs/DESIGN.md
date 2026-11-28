@@ -201,3 +201,18 @@ modifyllm rollback --receipt <id>
 ## 12. 命名
 
 推荐 `modifyllm`（GitHub 全域零重名）；备选 `modiforge`。
+
+## 13. 生态吸收（2026-11-28）
+
+四个同类仓库的机制已研究并吸收（来源 → 模式 → 落点）：
+
+| 来源 | 模式 | 落点 |
+|---|---|---|
+| [DAWE](https://github.com/bandr-ai/dawe) | 与检查点绑定的**可移植补丁工件**（`.gpatch`） | v0.3 导出格式：`patch.npz` + manifest（base 的 model_id@revision + files_sha256 + 编辑向量）——快照仓内状态之外的可分发形态，SGNE-CC 的 delta.npz 已验证此分发路可行 |
+| DAWE | 付费算力前的**预算审批**环节 | 回执 `budget` 字段保持强制；CLI 在任何 GPU 阶段前打印 pre-flight 预算并等待确认（agent 驱动时写入 human_overrides） |
+| [wsp-kit](https://github.com/AuremHQ/weight-space-programming) | **拒绝也是交付**（"shipped 0 weights"） | 与既有立场一致并强化措辞：verdict=failed ⇒ 状态 discarded、不产出任何权重；README 立场段明示 |
+| wsp-kit | REAL-RUNS 台账（成败皆公开） | 路线图：`modifyllm runs-report` 把全部回执渲染为公开 markdown 台账（含失败与回滚） |
+| wsp-kit | **llms.txt** 服务 agent 读者 | 仓库根新增 llms.txt（agent 优先文档，与本仓 agent 原生定位 P5 一致） |
+| [WeightCode](https://github.com/Gen-Verse/WeightCode) | paper + code + skill + 双语的发布包纪律 | v0.2/v0.3 发布清单：论文级 writeup、复现脚本、skill 封装、双语 README |
+| [weights-only-replication](https://github.com/jhpark94/weights-only-replication) | **逐转录的工具调用审计**（证明"没用工具"） | skill 驱动路径（P5）的回执 env 必须记录 agent 的工具调用审计——claim 的出处可查 |
+| weights-only-replication | 权重阅读存在**模型层级依赖**（Opus 4/4 vs Sonnet/Haiku 0/4） | 风险注记：无辅助的权重阅读需前沿级读取器；对 distill/edit 的 agent 化意味着探针/工具比裸读更可靠 |

@@ -1,0 +1,19 @@
+# modifyllm — agent reader card
+
+Modify with receipts: verified, auditable, rollback-able model modification.
+One interface over the three operators — edit (weight-space programming, implemented),
+finetune / distill (delegated backends in progress) — where every modification is a
+transaction: snapshot -> staged edit -> screening (random controls + permutation test +
+gates) -> single frozen-test (bootstrap CI) -> atomic commit -> receipt -> rollback-able.
+
+Key facts for agents:
+- No receipt, no modification; failures are receipted too. --no-screen never yields "passed".
+- CLI: modifyllm edit (synthetic world) | edit-hf (real HF models, v0.2) | distill-smoke
+  (piccolino KD pipeline, v0.3 scope) | receipts-list | rollback | recover.
+- Docs: docs/DESIGN.md is the specification (operator theory, three-way data protocol,
+  transaction states, receipt schema, ecosystem absorption in section 13).
+- Verification stance: random-unit controls n=24, paired sign-flip permutation, frozen
+  single evaluation, bootstrap CI; measured null false-positive rate in the stat suite.
+- Status: v0.1 engineering closure green; v0.2 HF adapter + v0.3 distill smoke on branch
+  v0.2-hf-adapter pending external test report.
+- License: Apache-2.0 (code), CC-BY-4.0 (docs); distill/flex_layout.py is FlexDM-derived MIT.
