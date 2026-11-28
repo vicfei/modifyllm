@@ -216,3 +216,9 @@ modifyllm rollback --receipt <id>
 | [WeightCode](https://github.com/Gen-Verse/WeightCode) | paper + code + skill + 双语的发布包纪律 | v0.2/v0.3 发布清单：论文级 writeup、复现脚本、skill 封装、双语 README |
 | [weights-only-replication](https://github.com/jhpark94/weights-only-replication) | **逐转录的工具调用审计**（证明"没用工具"） | skill 驱动路径（P5）的回执 env 必须记录 agent 的工具调用审计——claim 的出处可查 |
 | weights-only-replication | 权重阅读存在**模型层级依赖**（Opus 4/4 vs Sonnet/Haiku 0/4） | 风险注记：无辅助的权重阅读需前沿级读取器；对 distill/edit 的 agent 化意味着探针/工具比裸读更可靠 |
+
+## 14. piccolino v2 设计笔记（2026-11-28）
+
+**决策网关数据飞轮**（自 uni-agent 的网关模式吸收）：piccolino 学生部署于网关之后（QwenPaw 或自建 `/v1/systemone` 兼容端点），每次真实工具审批查询在返回决策的同时落盘为训练样本（state + question + candidates + 最终裁决 + 分布），脱敏后成为下一轮蒸馏的数据源——部署→采集→蒸馏→重部署。与 TeacherClient 同构（端点拦截），与 uni-agent 对长程轨迹采集的定义一致。
+
+**4060 执行腿**：默认训练后端 = mini-verl（PyPI v0.16.0，单卡 PPO/GRPO/on-policy 蒸馏，verl 配置直接复用，断点续跑；09-15 后停更但 stable 可用）；规模化升级路径 = 同配置迁 verl 集群版。
